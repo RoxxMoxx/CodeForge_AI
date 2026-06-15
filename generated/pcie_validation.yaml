@@ -1,0 +1,41 @@
+name: PCIe Validation Suite
+description: Validation suite for PCIe devices
+tests:
+  - name: TLP Validation
+    description: Validate TLP formatting and correctness
+    test_cases:
+      - name: TLP Header Validation
+        description: Validate TLP header fields
+        steps:
+          - description: Verify TLP header format
+          - description: Verify TLP header fields (FMT, TC, TD, EP, LEN)
+      - name: TLP Data Validation
+        description: Validate TLP data payload
+        steps:
+          - description: Verify TLP data payload length
+          - description: Verify TLP data payload contents
+  - name: LTSSM Validation
+    description: Validate LTSSM state machine behavior
+    test_cases:
+      - name: LTSSM State Transition Validation
+        description: Validate LTSSM state transitions
+        steps:
+          - description: Verify transition from DETECT to POLLING state
+          - description: Verify transition from POLLING to L0 state
+      - name: LTSSM Timeout Validation
+        description: Validate LTSSM timeout behavior
+        steps:
+          - description: Verify timeout in DETECT state
+          - description: Verify timeout in POLLING state
+  - name: Link Training
+    description: Validate link training and initialization
+    test_cases:
+      - name: Link Training Sequence Validation
+        description: Validate link training sequence
+        steps:
+          - description: Verify link training sequence initialization
+          - description: Verify link training sequence completion
+      - name: Link Training Timeout Validation
+        description: Validate link training timeout behavior
+        steps:
+          - description: Verify timeout during link training
